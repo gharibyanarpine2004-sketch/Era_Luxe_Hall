@@ -1,1 +1,564 @@
+<!DOCTYPE html>
+<html lang="hy" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Era Luxe Hall | Հրազդանի ամենաշքեղ միջոցառումների սրահը</title>
+    <meta name="description" content="Era Luxe Hall - Որտեղ յուրաքանչյուր հանդիսություն վերածվում է անմոռանալի պատմության">
+    
+    <!-- Google Fonts: Noto Sans Armenian և Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nude: {
+                            50: '#FAF7F2',
+                            100: '#F5EFE6',
+                            200: '#E6DCCF',
+                            300: '#D4C4B0',
+                            400: '#C4A484',
+                            500: '#B08D6E',
+                            600: '#8C7B70',
+                            700: '#6B5B4F',
+                            800: '#4A3B32',
+                            900: '#2E241E',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Armenian"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom styles for premium feel */
+        body {
+            background-color: #FAF7F2;
+            color: #4A3B32;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 196, 176, 0.3);
+        }
+        .video-overlay {
+            background: linear-gradient(to bottom, rgba(46, 36, 30, 0.4), rgba(46, 36, 30, 0.6));
+        }
+        .image-hover {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .image-hover:hover {
+            transform: scale(1.03);
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Hide scrollbar for gallery but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-nude-300 selection:text-nude-900">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/photo_5253549571101631423_y.jpg?v=1797091078" 
+                         alt="Era Luxe Hall Logo" 
+                         class="h-12 w-12 object-cover rounded-full border-2 border-nude-300">
+                    <span class="font-serif text-2xl font-semibold text-nude-800 tracking-wide">Era Luxe Hall</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-nude-700 hover:text-nude-900 font-medium transition-colors duration-200">Գլխավոր</a>
+                    <a href="#halls" class="text-nude-700 hover:text-nude-900 font-medium transition-colors duration-200">Մեր սրահները</a>
+                    <a href="#advantages" class="text-nude-700 hover:text-nude-900 font-medium transition-colors duration-200">Առավելություններ</a>
+                    <a href="#delivery" class="text-nude-700 hover:text-nude-900 font-medium transition-colors duration-200">Առաքում</a>
+                    <a href="#reviews" class="text-nude-700 hover:text-nude-900 font-medium transition-colors duration-200">Կարծիքներ</a>
+                    <a href="#contact" class="text-nude-700 hover:text-nude-900 font-medium transition-colors duration-200">Կապ</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-nude-800 text-nude-50 px-6 py-2.5 rounded-full font-medium hover:bg-nude-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Ամրագրել օրը
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-nude-800 hover:text-nude-900 focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-nude-50 border-t border-nude-200 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-nude-800 font-medium hover:bg-nude-100 rounded-md">Գլխավոր</a>
+                <a href="#halls" class="block px-3 py-2 text-nude-800 font-medium hover:bg-nude-100 rounded-md">Մեր սրահները</a>
+                <a href="#advantages" class="block px-3 py-2 text-nude-800 font-medium hover:bg-nude-100 rounded-md">Առավելություններ</a>
+                <a href="#delivery" class="block px-3 py-2 text-nude-800 font-medium hover:bg-nude-100 rounded-md">Առաքում</a>
+                <a href="#reviews" class="block px-3 py-2 text-nude-800 font-medium hover:bg-nude-100 rounded-md">Կարծիքներ</a>
+                <a href="#contact" class="block px-3 py-2 text-nude-800 font-medium hover:bg-nude-100 rounded-md">Կապ</a>
+                <a href="#contact" class="block mt-4 text-center bg-nude-800 text-white px-6 py-3 rounded-full font-medium">Ամրագրել օրը</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+            <source src="https://cdn.shopify.com/videos/c/o/v/18694e81cd094ecaafb8d9848819ae83.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay absolute inset-0"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in-up">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 tracking-wide drop-shadow-lg">
+                ERA LUXE HALL
+            </h1>
+            <p class="text-xl md:text-2xl text-nude-100 mb-4 font-light italic drop-shadow-md">
+                Որտեղ յուրաքանչյուր հանդիսություն վերածվում է անմոռանալի պատմության
+            </p>
+            <p class="text-base md:text-lg text-nude-200 mb-10 max-w-2xl mx-auto font-light">
+                Հրազդանի ամենաշքեղ միջոցառումների սրահը՝ նախատեսված ձեր կյանքի ամենակարևոր օրերի համար
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-nude-400 text-nude-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-nude-300 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    Ամրագրել միջոցառում
+                </a>
+                <a href="#halls" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-nude-900 transition-all duration-300">
+                    Դիտել սրահները
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 2. Մեր սրահները -->
+    <section id="halls" class="py-24 bg-nude-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-nude-800 mb-4">Մեր սրահները</h2>
+                <div class="w-24 h-1 bg-nude-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Մեծ սրահ -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/unnamed_1.jpg?v=1797090968" 
+                             alt="Մեծ սրահ" 
+                             class="w-full h-full object-cover image-hover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-semibold text-nude-800 mb-3">Մեծ սրահ</h3>
+                        <p class="text-nude-600 leading-relaxed">
+                            Նախատեսված է մինչև 500 անձի համար։ Կատարյալ ընտրություն շքեղ հարսանյաց հանդեսների և մեծ միջոցառումների համար։
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Միջին սրահ -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/unnamed_3.jpg?v=1797090968" 
+                             alt="Միջին սրահ" 
+                             class="w-full h-full object-cover image-hover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-semibold text-nude-800 mb-3">Միջին սրահ</h3>
+                        <p class="text-nude-600 leading-relaxed">
+                            Նախատեսված է մինչև 70 անձի համար։ Հարմար է նշանադրության, մկրտության, ծննդյան տոների և տարբեր առիթների համար։
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Փոքր սրահներ -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/unnamed_4.jpg?v=1797090968" 
+                             alt="Փոքր սրահներ" 
+                             class="w-full h-full object-cover image-hover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-semibold text-nude-800 mb-3">Փոքր սրահներ</h3>
+                        <p class="text-nude-600 leading-relaxed">
+                            Նախատեսված են 20, 12, 8 և 6 անձի համար։ Հարմարավետ և մտերմիկ միջավայր ընտանեկան ու փոքր հավաքույթների համար։
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Մեր առավելությունները -->
+    <section id="advantages" class="py-24 bg-nude-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-nude-800 mb-4">Մեր առավելությունները</h2>
+                <div class="w-24 h-1 bg-nude-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Advantage 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 text-center border border-nude-200">
+                    <div class="w-16 h-16 bg-nude-200 rounded-full flex items-center justify-center mx-auto mb-6 text-nude-800">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-nude-800 mb-3">Կատարյալ ակուստիկա</h3>
+                    <p class="text-nude-600 text-sm leading-relaxed">Պրոֆեսիոնալ ձայնային համակարգ և իդեալական հնչողություն՝ առանց արձագանքի։</p>
+                </div>
+
+                <!-- Advantage 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 text-center border border-nude-200">
+                    <div class="w-16 h-16 bg-nude-200 rounded-full flex items-center justify-center mx-auto mb-6 text-nude-800">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-nude-800 mb-3">Բարձրակարգ սպասարկում</h3>
+                    <p class="text-nude-600 text-sm leading-relaxed">Հոգատար, բարեհամբույր և պրոֆեսիոնալ անձնակազմ, որը մեծ ուշադրություն է դարձնում յուրաքանչյուր հյուրի հարմարավետությանը։</p>
+                </div>
+
+                <!-- Advantage 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 text-center border border-nude-200">
+                    <div class="w-16 h-16 bg-nude-200 rounded-full flex items-center justify-center mx-auto mb-6 text-nude-800">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-nude-800 mb-3">Նրբաճաշակ խոհանոց</h3>
+                    <p class="text-nude-600 text-sm leading-relaxed">Թարմ բաղադրիչներով պատրաստված ուտեստներ և բարձրակարգ մատուցում։</p>
+                </div>
+
+                <!-- Advantage 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 text-center border border-nude-200">
+                    <div class="w-16 h-16 bg-nude-200 rounded-full flex items-center justify-center mx-auto mb-6 text-nude-800">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-nude-800 mb-3">Անհատական մոտեցում</h3>
+                    <p class="text-nude-600 text-sm leading-relaxed">Մենք հաշվի ենք առնում ձեր բոլոր ցանկությունները՝ ձեր օրը կատարյալ դարձնելու համար։</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Առաքման ծառայություն -->
+    <section id="delivery" class="py-24 bg-nude-800 text-nude-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="https://cdn.shopify.com/videos/c/o/v/32f933bf14f7410394d55e02a0dea013.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Առաքման ծառայություն</h2>
+            <p class="text-xl md:text-2xl text-nude-200 mb-4 font-light">Գործում է նաև առաքում</p>
+            <p class="text-lg text-nude-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+                Վայելեք Era Luxe Hall-ի համեղ ուտեստները նաև ձեր տանը կամ գրասենյակում՝ արագ և խնամքով առաքմամբ։
+            </p>
+            <a href="#contact" class="inline-block bg-nude-400 text-nude-900 px-10 py-4 rounded-full font-semibold text-lg hover:bg-nude-300 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                Պատվիրել առաքում
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. Ֆոտոշարք -->
+    <section id="gallery" class="py-24 bg-nude-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-nude-800 mb-4">Ֆոտոշարք</h2>
+                <p class="text-nude-600 text-lg">Մեր մթնոլորտը</p>
+                <div class="w-24 h-1 bg-nude-400 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <!-- Gallery Item 1 -->
+                <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/unnamed.webp?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/unnamed_1.webp?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/5228e8a7-03b4-4747-9468-836d84abf750.jpg?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="col-span-2 rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/56df9917-c518-4425-a6a6-bca4816bb9ec.jpg?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/8bcfba80-210f-4645-afb4-46857a881452.jpg?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+                <!-- Gallery Item 6 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/1be43f25-e6d5-4884-af54-c8344fa3e2af.jpg?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+                <!-- Gallery Item 7 -->
+                <div class="col-span-2 rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/6d2f5e66-9cec-486f-9732-ca68287c1d25.jpg?v=1797090968" alt="Era Luxe Hall" class="w-full h-full object-cover image-hover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Մեր հյուրերի կարծիքները -->
+    <section id="reviews" class="py-24 bg-nude-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-nude-800 mb-4">Մեր հյուրերի կարծիքները</h2>
+                <div class="w-24 h-1 bg-nude-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Ամեն ինչ իդեալական 😍 Սպասարկման մասին խոսքերն ավելորդ են ❤️»</p>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Սպասարկման մասին խոսքերն ավելորդ են ❤️ Ջերմ ընդունելություն ❤️»</p>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Շատ լավ էր ամեն բան՝ հիասքանչ»</p>
+                </div>
+                <!-- Review 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Եթե նորից նշելու լինեի հարսանիքս, նորից կգնայի Era Luxe Hall, ամեն ինչ հիանալի էր»</p>
+                </div>
+                <!-- Review 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Հրաշալի սպասարկում, բարեհամբույր անձնակազմ, հիանալի երեկո ենք ունեցել»</p>
+                </div>
+                <!-- Review 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Ամենալավ սրահը, հիանալի էր ամեն բան՝ ուղղակի անթերի»</p>
+                </div>
+                <!-- Review 7 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200 md:col-span-2 lg:col-span-1">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed text-sm">«Ցանկանում եմ շնորհակալություն հայտնել ձեզ՝ անմոռանալի երեկոյի, համեղ ուտեստների և ջերմ սպասարկման համար։ Ձեր անձնակազմի բարեհամբույր վերաբերմունքը, ուշադին սպասարկումը և պրոֆեսիոնալիզմը մեր այցելությունը դարձրին իսկապես առանձնահատուկ»</p>
+                </div>
+                <!-- Review 8 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Վստահ եմ, որ դեռ շատ անգամներ կվերադառնանք վայելելու Era Luxe-ի հրաշալի մթնոլորտը, հիանալի ուտեստները։ Շատ շնորհակալ ենք»</p>
+                </div>
+                <!-- Review 9 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Շնորհակալ ենք, որ կաք ու Հրազդանում լավագույնն եք, շնորհակալ ենք անակնկալ նվերի համար, վստահաբար էլի ենք գալու ❤️»</p>
+                </div>
+                <!-- Review 10 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-nude-200 md:col-span-2 lg:col-span-1">
+                    <div class="flex text-nude-400 mb-4">★★★★★</div>
+                    <p class="text-nude-700 italic leading-relaxed">«Այսուհետ մեր բոլոր առիթները միայն Era Luxe-ում են նշվելու 🤍»</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Ամրագրման հայտ և Կոնտակտներ -->
+    <section id="contact" class="py-24 bg-nude-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-nude-800 mb-4">Ամրագրման հայտ և Կոնտակտներ</h2>
+                <div class="w-24 h-1 bg-nude-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Booking Form -->
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-nude-200">
+                    <h3 class="font-serif text-2xl font-semibold text-nude-800 mb-6">Ամրագրել միջոցառում</h3>
+                    <form class="space-y-5" onsubmit="event.preventDefault(); alert('Ձեր հայտը հաջողությամբ ուղարկված է։ Մենք կկապվենք ձեզ հետ շուտով։');">
+                        <div>
+                            <label class="block text-sm font-medium text-nude-700 mb-1">Անուն</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-nude-300 focus:ring-2 focus:ring-nude-400 focus:border-transparent outline-none transition-all bg-nude-50" placeholder="Ձեր անունը">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-nude-700 mb-1">Հեռախոսահամար</label>
+                            <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-nude-300 focus:ring-2 focus:ring-nude-400 focus:border-transparent outline-none transition-all bg-nude-50" placeholder="0XX XXX XXX">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-nude-700 mb-1">Սրահի ընտրություն</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-nude-300 focus:ring-2 focus:ring-nude-400 focus:border-transparent outline-none transition-all bg-nude-50">
+                                    <option value="">Ընտրել սրահը</option>
+                                    <option value="large">Մեծ սրահ (մինչև 500)</option>
+                                    <option value="medium">Միջին սրահ (մինչև 70)</option>
+                                    <option value="small">Փոքր սրահ (6-20)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-nude-700 mb-1">Հյուրերի քանակ</label>
+                                <input type="number" required class="w-full px-4 py-3 rounded-xl border border-nude-300 focus:ring-2 focus:ring-nude-400 focus:border-transparent outline-none transition-all bg-nude-50" placeholder="Օր. 100">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-nude-700 mb-1">Ամսաթիվ</label>
+                            <input type="date" required class="w-full px-4 py-3 rounded-xl border border-nude-300 focus:ring-2 focus:ring-nude-400 focus:border-transparent outline-none transition-all bg-nude-50">
+                        </div>
+                        <button type="submit" class="w-full bg-nude-800 text-white font-semibold py-4 rounded-xl hover:bg-nude-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 mt-2">
+                            Ուղարկել հայտ
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="flex flex-col justify-center space-y-8">
+                    <div class="bg-nude-200/50 p-8 rounded-3xl border border-nude-300">
+                        <h3 class="font-serif text-2xl font-semibold text-nude-800 mb-6">Կապ մեզ հետ</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-nude-800 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-nude-600 uppercase tracking-wider mb-1">Հասցե</p>
+                                    <p class="text-nude-800 text-lg">ք. Հրազդան, Era Luxe Hall</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-nude-800 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-nude-600 uppercase tracking-wider mb-1">Հեռախոսահամար</p>
+                                    <a href="tel:091333063" class="text-nude-800 text-lg hover:text-nude-600 transition-colors font-medium">091 333 063</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-nude-800 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-nude-600 uppercase tracking-wider mb-1">Facebook</p>
+                                    <a href="#" class="text-nude-800 text-lg hover:text-nude-600 transition-colors font-medium">Era Luxe Hall Հրազդան</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-nude-800 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-nude-600 uppercase tracking-wider mb-1">Instagram</p>
+                                    <a href="#" class="text-nude-800 text-lg hover:text-nude-600 transition-colors font-medium">@eraluxe_hall_hrazdan</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-nude-900 text-nude-300 py-12 border-t border-nude-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <img src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/photo_5253549571101631423_y.jpg?v=1797091078" alt="Logo" class="h-10 w-10 object-cover rounded-full border border-nude-700">
+                <span class="font-serif text-xl font-semibold text-nude-100">Era Luxe Hall</span>
+            </div>
+            <p class="text-sm text-nude-400">© 2026 Era Luxe Hall. Բոլոր իրավունքները պաշտպանված են։</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Simple fade-in animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section h2, section p, .group').forEach((el) => {
+            el.style.opacity = '0'; // Initial state
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
